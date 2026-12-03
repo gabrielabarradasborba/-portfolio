@@ -483,3 +483,25 @@ button:focus-visible {
     }
 
 }
+
+
+/* INTERACTIVE DESK MESSAGES */
+
+#desk-message {
+    max-width: 550px;
+    margin: 20px auto 0;
+    padding: 12px 20px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#desk-message.visible {
+    opacity: 1;
+    background-color: var(--yellow);
+    border: 1px solid var(--blue);
+    border-radius: 5px;
+}
+
+
