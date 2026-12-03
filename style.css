@@ -1298,3 +1298,506 @@ button:focus-visible {
         transition: none;
     }
 }
+
+
+/* =================================
+   ON REPEAT - MUSIC PAGE
+================================= */
+
+.music-room {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background: var(--white);
+    border: 2px solid var(--blue);
+    border-radius: 12px;
+    box-shadow: 8px 8px 0 var(--light-blue);
+}
+
+/* Estação musical */
+
+.record-station {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    padding: 30px 10px;
+}
+
+/* Capa do álbum */
+
+.album-sleeve {
+    width: 28%;
+    max-width: 230px;
+    transform: rotate(-7deg);
+    background: var(--white);
+    padding: 5px;
+    border: 1px solid var(--blue);
+    box-shadow: 6px 8px 12px #00000025;
+    transition: transform 0.3s;
+}
+
+.album-sleeve:hover {
+    transform: rotate(0deg);
+}
+
+.album-sleeve img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+}
+
+/* Estrutura do toca-discos */
+
+.turntable {
+    width: 65%;
+    max-width: 520px;
+    background: var(--light-blue);
+    border: 3px solid var(--blue);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 9px 0 var(--blue);
+}
+
+.turntable-inner {
+    position: relative;
+    aspect-ratio: 1.5;
+    background: #DCE7E8;
+    border: 2px solid var(--blue);
+    border-radius: 6px;
+}
+
+/* Disco de vinil */
+
+.vinyl-record {
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1;
+    top: 5%;
+    left: 4%;
+    border-radius: 50%;
+    border: 4px solid #20252C;
+
+    background: repeating-radial-gradient(
+        circle,
+        #25272B 0px,
+        #25272B 4px,
+        #484A50 5px,
+        #25272B 6px
+    );
+
+    box-shadow: 3px 5px 8px #00000035;
+    animation: spin-record 5s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-record.playing {
+    animation-play-state: running;
+}
+
+@keyframes spin-record {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Reflexo do disco */
+
+.vinyl-record::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        transparent 0deg,
+        #FFFFFF15 40deg,
+        transparent 80deg,
+        transparent 180deg,
+        #FFFFFF15 220deg,
+        transparent 260deg
+    );
+
+    pointer-events: none;
+}
+
+/* Centro do vinil */
+
+.vinyl-label {
+    position: absolute;
+    width: 35%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #25272B;
+}
+
+.vinyl-label img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vinyl-center {
+    position: absolute;
+    width: 4%;
+    aspect-ratio: 1;
+    background: var(--cream);
+    border: 1px solid #25272B;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Braço do toca-discos */
+
+.tonearm {
+    position: absolute;
+    width: 20%;
+    height: 75%;
+    top: 7%;
+    right: 8%;
+    transform-origin: 50% 10%;
+    transition: transform 0.7s ease;
+    z-index: 2;
+}
+
+.tonearm.playing {
+    transform: rotate(25deg);
+}
+
+.tonearm-base {
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    top: 0;
+    left: 17.5%;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 4px solid var(--blue);
+}
+
+.tonearm-stick {
+    position: absolute;
+    width: 13%;
+    height: 70%;
+    top: 12%;
+    left: 43.5%;
+    background: #B8C2CC;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+}
+
+.tonearm-head {
+    position: absolute;
+    width: 30%;
+    height: 14%;
+    top: 75%;
+    left: 35%;
+    border-radius: 3px;
+    background: var(--blue);
+}
+
+.turntable-brand {
+    position: absolute;
+    bottom: 3%;
+    left: 5%;
+    font-family: monospace;
+    font-size: clamp(6px, 1.1vw, 11px);
+    color: var(--blue);
+}
+
+.turntable-light {
+    position: absolute;
+    bottom: 5%;
+    right: 6%;
+    width: 5%;
+    aspect-ratio: 1;
+    background: var(--yellow);
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+}
+
+/* Informações da música */
+
+.now-playing {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--blue);
+}
+
+.music-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.now-playing h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 40px);
+    line-height: 1.3;
+}
+
+#song-artist {
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+#album-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+/* Botões do toca-discos */
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 25px 0 12px;
+}
+
+.music-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--blue);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--blue);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.music-controls button:hover {
+    transform: translateY(-3px);
+    background: var(--yellow);
+}
+
+#play-record {
+    width: 60px;
+    height: 60px;
+    background: var(--yellow);
+    font-size: 23px;
+    box-shadow: 3px 3px 0 var(--blue);
+}
+
+.player-hint {
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Player do Spotify */
+
+.spotify-container {
+    max-width: 650px;
+    margin: 10px auto 20px;
+    text-align: center;
+    color: var(--blue);
+}
+
+.spotify-container iframe {
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 12px;
+}
+
+#spotify-placeholder {
+    padding: 25px;
+    border: 1px dashed var(--blue);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Coleção de álbuns */
+
+.record-collection {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 20px;
+    text-align: center;
+    color: var(--blue);
+}
+
+.record-collection h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 40px);
+}
+
+.collection-subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin: 10px 0 30px;
+}
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.album-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    background: var(--white);
+    border: 2px solid var(--blue);
+    border-radius: 5px;
+    color: var(--blue);
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--light-blue);
+    transition: transform 0.25s, background 0.25s;
+}
+
+.album-card:hover {
+    transform: translateY(-8px) rotate(-2deg);
+}
+
+.album-card.selected {
+    background: var(--yellow);
+    box-shadow: 5px 5px 0 var(--blue);
+}
+
+.album-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--blue);
+    margin-bottom: 15px;
+}
+
+.album-name {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.album-artist {
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.album-song {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* Mensagem final */
+
+.music-note {
+    background: var(--light-blue);
+    text-align: center;
+    color: var(--blue);
+    padding: 45px 20px;
+}
+
+.music-note-icon {
+    font-size: 45px;
+}
+
+.music-note h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.music-note p {
+    max-width: 500px;
+    margin: 0 auto 20px;
+}
+
+.music-note a {
+    display: inline-block;
+    background: var(--yellow);
+    border: 2px solid var(--blue);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.music-note a:hover {
+    background: var(--cream);
+}
+
+/* Responsividade */
+
+@media (max-width: 700px) {
+
+    .music-room {
+        margin: 25px 15px;
+        padding: 15px;
+    }
+
+    .record-station {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .album-sleeve {
+        width: 40%;
+        max-width: 160px;
+    }
+
+    .turntable {
+        width: 100%;
+    }
+
+    .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .album-name {
+        font-size: 15px;
+    }
+
+    .record-collection {
+        margin: 35px auto;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vinyl-record {
+        animation: none;
+    }
+
+    .tonearm,
+    .album-card,
+    .album-sleeve,
+    .music-controls button {
+        transition: none;
+    }
+
+}
+#play-record:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#play-record:disabled:hover {
+    transform: none;
+}

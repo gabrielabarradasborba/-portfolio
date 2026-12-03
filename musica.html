@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Gabriela's favorite albums and songs.">
+    <title>On Repeat | Gabi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="brand">gabi.</a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="index.html">My Corner</a>
+            <a href="sobre.html">Memories</a>
+            <a href="projetos.html">Projects</a>
+            <a href="musica.html" aria-current="page">On Repeat</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <p class="eyebrow">THE SOUNDTRACK OF MY LIFE</p>
+            <h1>On Repeat</h1>
+            <p class="subtitle">
+                A little bit of me, in every song.
+            </p>
+        </section>
+
+        <section class="music-room" aria-label="Interactive record player">
+
+            <div class="record-station">
+
+                <div class="album-sleeve">
+                    <img id="current-cover"
+                         src="assets/pearl.jpg"
+                         alt="Pearl album cover">
+                </div>
+
+                <div class="turntable">
+
+                    <div class="turntable-inner">
+
+                        <div class="vinyl-record" id="vinyl-record">
+
+                            <div class="vinyl-label">
+                                <img id="vinyl-cover"
+                                     src="assets/pearl.jpg"
+                                     alt="">
+                            </div>
+
+                            <span class="vinyl-center"></span>
+
+                        </div>
+
+                        <div class="tonearm" id="tonearm">
+                            <span class="tonearm-base"></span>
+                            <span class="tonearm-stick"></span>
+                            <span class="tonearm-head"></span>
+                        </div>
+
+                        <span class="turntable-brand">
+                            gabi. — 33 RPM
+                        </span>
+
+                        <span class="turntable-light"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="now-playing" aria-live="polite">
+
+                <p class="music-eyebrow">ON THE TURNTABLE</p>
+
+                <h2 id="song-title">O Velho e o Mar</h2>
+
+                <p id="song-artist">Rubel</p>
+
+                <p id="album-title">Pearl</p>
+
+                <div class="music-controls">
+
+                    <button id="previous-song"
+                            type="button"
+                            aria-label="Previous song">
+                        |◀
+                    </button>
+
+                    <button id="play-record"
+                            type="button"
+                            aria-label="Animate record"
+                            aria-pressed="false">
+                        ▶
+                    </button>
+
+                    <button id="next-song"
+                            type="button"
+                            aria-label="Next song">
+                        ▶|
+                    </button>
+
+                </div>
+
+                <p class="player-hint">
+                    Select a record and listen below.
+                </p>
+
+            </div>
+
+            <div class="spotify-container" id="spotify-container">
+
+                <p id="spotify-placeholder">
+                    The Spotify player will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="record-collection">
+
+            <p class="music-eyebrow">MY LITTLE MUSIC LIBRARY</p>
+
+            <h2>My record collection</h2>
+
+            <p class="collection-subtitle">
+                Pick a record and discover what I've been listening to.
+            </p>
+
+            <div class="album-grid">
+
+                <button class="album-card selected"
+                        type="button"
+                        data-album="0"
+                        aria-pressed="true">
+
+                    <img src="assets/pearl.jpg"
+                         alt="Pearl album cover">
+
+                    <span class="album-name">Pearl</span>
+                    <span class="album-artist">Rubel</span>
+                    <span class="album-song">O Velho e o Mar</span>
+
+                </button>
+
+                <button class="album-card"
+                        type="button"
+                        data-album="1"
+                        aria-pressed="false">
+
+                    <img src="assets/comedown.jpg"
+                         alt="Comedown Machine album cover">
+
+                    <span class="album-name">Comedown Machine</span>
+                    <span class="album-artist">The Strokes</span>
+                    <span class="album-song">Chances</span>
+
+                </button>
+
+                <button class="album-card"
+                        type="button"
+                        data-album="2"
+                        aria-pressed="false">
+
+                    <img src="assets/esmeralda.jpg"
+                         alt="A Tábua de Esmeralda album cover">
+
+                    <span class="album-name">A Tábua de Esmeralda</span>
+                    <span class="album-artist">Jorge Ben Jor</span>
+                    <span class="album-song">Magnólia</span>
+
+                </button>
+
+                <button class="album-card"
+                        type="button"
+                        data-album="3"
+                        aria-pressed="false">
+
+                    <img src="assets/dominguinho.jpg"
+                         alt="Dominguinho album cover">
+
+                    <span class="album-name">Dominguinho</span>
+
+                    <span class="album-artist">
+                        João Gomes, Jota.pê &amp; Mestrinho
+                    </span>
+
+                    <span class="album-song">
+                        Pontes Indestrutíveis
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="music-note">
+
+            <span class="music-note-icon" aria-hidden="true">♫</span>
+
+            <h2>Life sounds better with music.</h2>
+
+            <p>
+                Some songs remind me of people, some of places,
+                and others of little moments I never want to forget.
+            </p>
+
+            <a href="index.html">
+                Back to my little corner →
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <p>Made with curiosity by Gabriela Barradas Borba.</p>
+
+        <div class="social-links">
+
+            <a href="https://github.com/gabrielabarradasborba"
+               target="_blank" rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/gabrielabarradasborba"
+               target="_blank" rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+        </div>
+
+        <p>© 2026</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
