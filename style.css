@@ -505,3 +505,796 @@ button:focus-visible {
 }
 
 
+
+/* =================================
+   THE MEMORY WALL
+================================= */
+
+.memory-wall {
+    max-width: 1050px;
+    margin: 40px auto;
+    padding: 55px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 45px;
+
+    background-color: #D8B78A;
+    background-image: radial-gradient(
+        #B99A74 0.8px,
+        transparent 0.8px
+    );
+    background-size: 7px 7px;
+
+    border: 12px solid #B18C63;
+    border-radius: 5px;
+    box-shadow: 0 10px 25px #00000020;
+}
+
+/* Polaroids */
+
+.memory-photo {
+    position: relative;
+    margin: 0;
+    padding: 12px 12px 18px;
+    background: var(--white);
+    box-shadow: 3px 5px 12px #00000025;
+    transition: transform 0.3s ease;
+}
+
+.photo-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.memory-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.memory-photo figcaption {
+    margin-top: 12px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--blue);
+    text-align: center;
+}
+
+/* Fitas adesivas */
+
+.memory-photo::before {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 27px;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    background: #F2D36BCC;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.memory-two::before,
+.memory-four::before,
+.memory-six::before {
+    background: #A5C8E4DD;
+}
+
+/* Inclinação das fotografias */
+
+.memory-one {
+    transform: rotate(-6deg);
+}
+
+.memory-two {
+    transform: rotate(4deg);
+}
+
+.memory-three {
+    transform: rotate(5deg);
+}
+
+.memory-four {
+    transform: rotate(-4deg);
+}
+
+.memory-five {
+    transform: rotate(-5deg);
+}
+
+.memory-six {
+    transform: rotate(6deg);
+}
+
+.memory-photo:hover,
+.memory-photo:focus-within {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 5;
+}
+
+/* Bilhete de apresentação */
+
+.memory-note {
+    position: relative;
+    padding: 25px;
+    color: var(--blue);
+    background: var(--cream);
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        #A5C8E466 27px,
+        #A5C8E466 28px
+    );
+    box-shadow: 3px 5px 10px #00000020;
+    transform: rotate(3deg);
+    font-family: Georgia, serif;
+}
+
+.memory-note::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 2px 3px 4px #00000040;
+}
+
+.memory-note h2 {
+    font-size: 23px;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.memory-note p {
+    font-size: 15px;
+    line-height: 28px;
+    margin-bottom: 12px;
+}
+
+.note-signature {
+    display: block;
+    text-align: right;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* Post-it amarelo */
+
+.memory-sticky {
+    position: relative;
+    background: var(--yellow);
+    padding: 35px 15px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--blue);
+    font-size: 25px;
+    transform: rotate(7deg);
+    box-shadow: 3px 5px 8px #00000020;
+}
+
+.memory-sticky span {
+    display: block;
+    font-size: 38px;
+    margin-top: 10px;
+}
+
+/* Texto abaixo do mural */
+
+.memory-instruction {
+    text-align: center;
+    color: var(--blue);
+    font-family: Georgia, serif;
+    font-style: italic;
+    padding: 0 20px 40px;
+}
+
+.memory-next {
+    background: var(--light-blue);
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--blue);
+}
+
+.memory-next h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.memory-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 24px;
+    background: var(--blue);
+    color: var(--cream);
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.memory-link:hover {
+    background: var(--yellow);
+    color: var(--blue);
+}
+
+/* Janela de ampliação das fotos */
+
+#photo-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(90%, 650px);
+    max-height: 90vh;
+    padding: 35px 20px 20px;
+    background: var(--cream);
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0 10px 40px #00000040;
+}
+
+#photo-dialog::backdrop {
+    background: #18283DD9;
+}
+
+#expanded-photo {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+}
+
+#expanded-caption {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--blue);
+    margin-top: 15px;
+}
+
+#close-photo {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    border: none;
+    background: transparent;
+    color: var(--blue);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Responsividade do mural */
+
+@media (max-width: 1100px) {
+    .memory-wall {
+        margin: 30px 25px;
+    }
+}
+
+@media (max-width: 800px) {
+    .memory-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 30px;
+        gap: 30px;
+    }
+
+    .memory-note {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 500px) {
+    .memory-wall {
+        grid-template-columns: 1fr;
+        margin: 25px 15px;
+        padding: 30px;
+        gap: 40px;
+        border-width: 8px;
+    }
+
+    .memory-note {
+        grid-column: span 1;
+    }
+
+    .memory-photo {
+        max-width: 280px;
+        width: 100%;
+        justify-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .memory-photo,
+    .memory-link {
+        transition: none;
+    }
+}
+
+
+
+/* =================================
+   GABI OS - PROJECTS
+================================= */
+
+.os-computer {
+    max-width: 1050px;
+    margin: 40px auto;
+    border: 5px solid var(--blue);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 8px 10px 0 #315D9125;
+    font-family: "Courier New", monospace;
+}
+
+.os-computer [hidden] {
+    display: none !important;
+}
+
+/* Barra superior */
+
+.os-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blue);
+    color: var(--cream);
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Área de trabalho */
+
+.os-desktop {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    min-height: 580px;
+    padding: 30px;
+    background-color: var(--light-blue);
+    background-image: linear-gradient(
+        135deg,
+        #FFFFFF30,
+        transparent
+    );
+}
+
+/* Ícones da área de trabalho */
+
+.os-icons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    width: 130px;
+    flex-shrink: 0;
+}
+
+.os-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 5px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.os-icon:hover,
+.os-icon:focus-visible {
+    background: #FFFFFF40;
+    border: 1px dashed var(--blue);
+}
+
+/* Desenho das pastas */
+
+.folder-icon {
+    position: relative;
+    display: block;
+    width: 65px;
+    height: 45px;
+    margin-top: 10px;
+    background: #E1B94D;
+    border: 2px solid var(--blue);
+    border-radius: 3px;
+}
+
+.folder-icon::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -2px;
+    width: 28px;
+    height: 12px;
+    background: #E1B94D;
+    border: 2px solid var(--blue);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+}
+
+.folder-icon::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    height: 34px;
+    background: var(--yellow);
+    border: 2px solid var(--blue);
+    border-radius: 3px;
+    transform: skewX(-8deg);
+}
+
+/* Ícone do arquivo de texto */
+
+.file-icon {
+    position: relative;
+    display: block;
+    width: 43px;
+    height: 55px;
+    background: var(--white);
+    border: 2px solid var(--blue);
+}
+
+.file-icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 13px;
+    height: 13px;
+    background: var(--light-blue);
+    border-left: 2px solid var(--blue);
+    border-bottom: 2px solid var(--blue);
+}
+
+.file-icon::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 8px;
+    right: 8px;
+    height: 22px;
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--blue) 0px,
+        var(--blue) 2px,
+        transparent 2px,
+        transparent 7px
+    );
+}
+
+/* Tela de boas-vindas */
+
+.os-welcome {
+    flex: 1;
+    align-self: center;
+    text-align: center;
+    color: var(--blue);
+    padding: 30px;
+}
+
+.os-logo {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 130px;
+    font-style: italic;
+    font-weight: bold;
+    line-height: 1.2;
+    color: var(--cream);
+    text-shadow: 5px 5px 0 var(--blue);
+}
+
+.os-welcome h2 {
+    font-size: 24px;
+    margin: 25px 0 10px;
+}
+
+.os-welcome p {
+    font-size: 14px;
+}
+
+/* Janela dos projetos */
+
+.os-window {
+    flex: 1;
+    min-width: 0;
+    background: var(--cream);
+    border: 3px solid var(--blue);
+    box-shadow: 6px 6px 0 #315D9135;
+    animation: window-open 0.2s ease;
+}
+
+@keyframes window-open {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.os-window-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--blue);
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.window-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.window-controls button {
+    width: 25px;
+    height: 25px;
+    background: var(--cream);
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.window-controls button:hover {
+    background: var(--yellow);
+}
+
+.os-window-content {
+    padding: 30px;
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+/* Janela maximizada */
+
+.os-window.maximized {
+    position: absolute;
+    inset: 10px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+
+.os-window.maximized .os-window-content {
+    flex: 1;
+    max-height: none;
+}
+
+/* Conteúdo dos projetos */
+
+.project-content {
+    color: var(--blue);
+    font-family: Arial, sans-serif;
+}
+
+.project-category {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.project-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 10px 0 20px;
+}
+
+.project-content p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.project-content h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin: 22px 0 10px;
+}
+
+/* Tecnologias */
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.project-tags span {
+    padding: 5px 10px;
+    background: var(--light-blue);
+    border: 1px solid var(--blue);
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+}
+
+/* Links dos projetos */
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.project-links a {
+    display: inline-block;
+    padding: 10px 16px;
+    background: var(--yellow);
+    color: var(--blue);
+    border: 2px solid var(--blue);
+    box-shadow: 3px 3px 0 var(--blue);
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.project-links a:hover {
+    transform: translate(-2px, -2px);
+}
+
+/* Barra de tarefas */
+
+.os-taskbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--blue);
+    color: var(--cream);
+}
+
+#os-start,
+#restore-window {
+    padding: 7px 15px;
+    background: var(--yellow);
+    color: var(--blue);
+    border: 2px outset var(--cream);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#os-start:hover,
+#restore-window:hover {
+    background: var(--cream);
+}
+
+#os-clock {
+    margin-left: auto;
+    padding: 5px 12px;
+    border: 1px solid var(--light-blue);
+    font-size: 14px;
+}
+
+/* Menu Start */
+
+#os-start-menu {
+    position: absolute;
+    bottom: 100%;
+    left: 10px;
+    width: 190px;
+    padding: 5px;
+    background: var(--cream);
+    border: 3px solid var(--blue);
+    box-shadow: 4px 4px 0 #315D9135;
+    z-index: 20;
+}
+
+#os-start-menu a {
+    display: block;
+    padding: 12px;
+    color: var(--blue);
+    font-size: 13px;
+}
+
+#os-start-menu a:hover {
+    background: var(--light-blue);
+}
+
+/* Instrução abaixo do computador */
+
+.os-instruction {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--blue);
+    padding: 0 20px 45px;
+}
+
+/* Responsividade */
+
+@media (max-width: 1100px) {
+    .os-computer {
+        margin: 30px 25px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .os-desktop {
+        flex-direction: column;
+        padding: 15px;
+        min-height: 500px;
+        gap: 20px;
+    }
+
+    .os-icons {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .os-welcome {
+        width: 100%;
+        padding: 20px 5px;
+    }
+
+    .os-logo {
+        font-size: 85px;
+    }
+
+    .os-welcome h2 {
+        font-size: 20px;
+    }
+
+    .os-window {
+        width: 100%;
+    }
+
+    .os-window-content {
+        padding: 20px;
+    }
+
+    .os-computer {
+        margin: 25px 12px;
+    }
+
+    .os-taskbar {
+        flex-wrap: wrap;
+    }
+
+    #restore-window {
+        font-size: 11px;
+        padding: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .os-window {
+        animation: none;
+    }
+
+    .os-icon,
+    .project-links a {
+        transition: none;
+    }
+}

@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Gabriela's computer science projects.">
+    <title>Gabi OS | Projects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="brand">gabi.</a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="index.html">My Corner</a>
+            <a href="sobre.html">Memories</a>
+            <a href="projetos.html" aria-current="page">Projects</a>
+            <a href="musica.html">On Repeat</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <p class="eyebrow">WELCOME TO MY DIGITAL WORLD</p>
+            <h1>Gabi OS</h1>
+            <p class="subtitle">
+                A little bit of everything I've been building.
+            </p>
+        </section>
+
+        <section class="os-computer" aria-label="Interactive project desktop">
+
+            <div class="os-titlebar">
+                <span>▣ Gabi OS — Desktop</span>
+                <span>v1.0</span>
+            </div>
+
+            <div class="os-desktop">
+
+                <div class="os-icons">
+
+                    <button class="os-icon" data-project="rio" type="button">
+                        <span class="folder-icon"></span>
+                        <span>RIObeirinhos</span>
+                    </button>
+
+                    <button class="os-icon" data-project="cofre" type="button">
+                        <span class="folder-icon"></span>
+                        <span>Cofre Seguro</span>
+                    </button>
+
+                    <button class="os-icon" data-project="portfolio" type="button">
+                        <span class="folder-icon"></span>
+                        <span>My Portfolio</span>
+                    </button>
+
+                    <button class="os-icon" data-project="about" type="button">
+                        <span class="file-icon"></span>
+                        <span>About.txt</span>
+                    </button>
+
+                </div>
+
+                <div class="os-welcome" id="os-welcome">
+
+                    <svg class="welcome-computer"
+                         viewBox="0 0 100 80"
+                         width="100"
+                         height="80"
+                         aria-hidden="true">
+
+                        <rect x="8" y="5" width="84" height="58"
+                              rx="4" fill="#F8F3E5"
+                              stroke="#315D91" stroke-width="3"/>
+
+                        <rect x="16" y="13" width="68" height="41"
+                              rx="2" fill="#315D91"/>
+
+                        <path d="M30 26 L40 34 L30 42 M47 42 H65"
+                              fill="none" stroke="#F2D36B"
+                              stroke-width="3"/>
+
+                        <path d="M43 63 V73 H57 V63 M29 74 H71"
+                              stroke="#315D91" stroke-width="3"
+                              fill="#F8F3E5"/>
+
+                    </svg>
+
+                    <h2>Welcome to Gabi OS!</h2>
+                    <p>Select a folder to explore my projects.</p>
+
+                </div>
+
+                <section class="os-window" id="os-window" hidden>
+
+                    <div class="os-window-bar">
+                        <span id="window-title">Project</span>
+
+                        <div class="window-controls">
+
+                            <button id="minimize-window"
+                                    type="button"
+                                    aria-label="Minimize window">
+                                −
+                            </button>
+
+                            <button id="maximize-window"
+                                    type="button"
+                                    aria-label="Maximize window">
+                                □
+                            </button>
+
+                            <button id="close-window"
+                                    type="button"
+                                    aria-label="Close window">
+                                ×
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <div class="os-window-content">
+
+                        <article class="project-content" id="project-rio" hidden>
+
+                            <p class="project-category">
+                                ENVIRONMENTAL TECHNOLOGY
+                            </p>
+
+                            <h2>RIObeirinhos</h2>
+
+                            <p>
+                                An academic group project focused on
+                                water quality monitoring and environmental
+                                awareness in the Capibaribe River.
+                            </p>
+
+                            <p>
+                                The project combines Arduino sensors,
+                                a monitoring website and citizen participation
+                                to support environmental awareness.
+                            </p>
+
+                            <h3>My contribution</h3>
+
+                            <p>
+                                Website development, sensor integration
+                                and prototyping as part of a collaborative
+                                academic project.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Arduino</span>
+                                <span>C++</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+
+                            <div class="project-links">
+
+                                <a href="https://gabrielabarradasborba.github.io/RIObeirinhos/"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Visit website ↗
+                                </a>
+
+                                <a href="https://github.com/gabrielabarradasborba/RIObeirinhos"
+                                   target="_blank" rel="noopener noreferrer">
+                                    GitHub ↗
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                        <article class="project-content" id="project-cofre" hidden>
+
+                            <p class="project-category">
+                                PYTHON &amp; CYBERSECURITY
+                            </p>
+
+                            <h2>Cofre Seguro</h2>
+
+                            <p>
+                                A password management program developed
+                                as a group project for the Fundamentals
+                                of Programming course.
+                            </p>
+
+                            <p>
+                                The program includes credential management,
+                                password strength analysis, risk detection,
+                                audit logs and password generation.
+                            </p>
+
+                            <h3>My contribution</h3>
+
+                            <p>
+                                Development of the security report feature,
+                                helping users understand the security
+                                status of their stored credentials.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>File Handling</span>
+                                <span>Functions</span>
+                                <span>Programming Logic</span>
+                            </div>
+
+                            <div class="project-links">
+
+                                <a href="https://github.com/gabrielevalenca/cofreseguro"
+                                   target="_blank" rel="noopener noreferrer">
+                                    GitHub ↗
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                        <article class="project-content" id="project-portfolio" hidden>
+
+                            <p class="project-category">
+                                WEB DEVELOPMENT &amp; DESIGN
+                            </p>
+
+                            <h2>My Portfolio</h2>
+
+                            <p>
+                                A personal website designed to combine
+                                technology, creativity and storytelling.
+                            </p>
+
+                            <p>
+                                Instead of a traditional portfolio,
+                                I wanted to create an interactive space
+                                inspired by the little things that
+                                represent my personality.
+                            </p>
+
+                            <h3>What I explored</h3>
+
+                            <p>
+                                Semantic HTML, responsive layouts,
+                                CSS illustrations, JavaScript interactions
+                                and version control with Git.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Git</span>
+                                <span>GitHub</span>
+                            </div>
+
+                            <div class="project-links">
+
+                                <a href="index.html">
+                                    Explore my corner →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                        <article class="project-content" id="project-about" hidden>
+
+                            <p class="project-category">
+                                ABOUT.TXT
+                            </p>
+
+                            <h2>Hello, world!</h2>
+
+                            <p>
+                                I'm Gabriela, a Computer Science student
+                                at CESAR School.
+                            </p>
+
+                            <p>
+                                I'm currently exploring programming,
+                                web development and the possibilities
+                                of combining technology with creativity.
+                            </p>
+
+                            <h3>Currently learning</h3>
+
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Arduino</span>
+                                <span>Git</span>
+                            </div>
+
+                            <h3>Creative tools</h3>
+
+                            <div class="project-tags">
+                                <span>Figma</span>
+                                <span>Canva</span>
+                            </div>
+
+                            <div class="project-links">
+
+                                <a href="https://github.com/gabrielabarradasborba"
+                                   target="_blank" rel="noopener noreferrer">
+                                    My GitHub ↗
+                                </a>
+
+                                <a href="https://www.linkedin.com/in/gabrielabarradasborba"
+                                   target="_blank" rel="noopener noreferrer">
+                                    LinkedIn ↗
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <div class="os-taskbar">
+
+                <button id="os-start" type="button"
+                        aria-expanded="false"
+                        aria-controls="os-start-menu">
+                    ▦ Start
+                </button>
+
+                <div id="os-start-menu" hidden>
+                    <a href="index.html">My Corner</a>
+                    <a href="sobre.html">Memories</a>
+                    <a href="musica.html">On Repeat</a>
+                </div>
+
+                <button id="restore-window" type="button" hidden>
+                    Restore window
+                </button>
+
+                <span id="os-clock"></span>
+
+            </div>
+
+        </section>
+
+        <p class="os-instruction">
+            Click around and explore my digital world!
+        </p>
+
+    </main>
+
+    <footer class="footer">
+
+        <p>Made with curiosity by Gabriela Barradas Borba.</p>
+
+        <div class="social-links">
+
+            <a href="https://github.com/gabrielabarradasborba"
+               target="_blank" rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/gabrielabarradasborba"
+               target="_blank" rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+        </div>
+
+        <p>© 2026</p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
