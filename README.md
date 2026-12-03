@@ -7,6 +7,10 @@ My first personal portfolio, developed as a Computer Science student at CESAR Sc
 
 This project combines technology, creativity and personal interests to create an interactive experience that goes beyond a traditional portfolio.
 
+## Live Website
+
+[Explore My Little Corner](https://gabrielabarradasborba.github.io/-portfolio/)
+
 ## About the Project
 
 The idea was to create a digital space that represents my personality, interests, memories and academic journey.
@@ -21,7 +25,7 @@ An interactive illustrated desk where everyday objects lead visitors to differen
 
 ### The Memory Wall
 
-A collection of personal photographs and meaningful moments, featuring an interactive photo gallery and a little introduction about me.
+A collection of eight personal photographs and meaningful moments, featuring an interactive photo gallery and a little introduction about me.
 
 ### Gabi OS
 
@@ -46,6 +50,7 @@ An interactive record player featuring some of my favorite albums and songs, wit
 - Spotify Embed API
 - Git
 - GitHub
+- GitHub Pages
 
 ## Main Features
 
@@ -59,12 +64,12 @@ An interactive record player featuring some of my favorite albums and songs, wit
 - Real-time clock
 - Interactive music player
 - Spotify integration
-- Keyboard accessibility
+- Keyboard accessibility features
 - Reduced motion support
 
 ## Project Structure
 
-    portfolio/
+    -portfolio/
     ├── assets/
     ├── index.html
     ├── sobre.html
@@ -93,7 +98,30 @@ Throughout this project, I practiced:
 - Integrating external APIs.
 - Organizing files and project assets.
 - Using Git and GitHub for version control.
+- Validating HTML and CSS using W3C tools.
+- Publishing a website using GitHub Pages.
 - Combining programming with creative design.
+
+## Validation and Deployment
+
+All HTML and CSS files were validated using the official W3C validation tools.
+
+| File | Validation Result |
+| --- | --- |
+| index.html | Passed |
+| sobre.html | Passed |
+| projetos.html | Passed |
+| musica.html | Passed |
+| style.css | Passed |
+
+Validation tools:
+
+- [W3C Nu HTML Checker](https://validator.w3.org/nu/)
+- [W3C CSS Validator](https://jigsaw.w3.org/css-validator/)
+
+The website was also tested on desktop and simulated mobile layouts to verify responsiveness, navigation and interactive features.
+
+The project is publicly available through GitHub Pages.
 
 ## About Me
 
