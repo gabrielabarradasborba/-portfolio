@@ -1801,3 +1801,42 @@ button:focus-visible {
 #play-record:disabled:hover {
     transform: none;
 }
+
+
+/* =================================
+   HOME - FINAL ADJUSTMENTS
+================================= */
+
+/* Objetos exclusivamente decorativos */
+
+.desk .decorative-object {
+    cursor: default;
+    pointer-events: none;
+    transition: none;
+}
+
+.desk .decorative-object:hover {
+    transform: none;
+}
+
+/* Remover legendas flutuantes */
+
+.desk .object-label {
+    display: none;
+}
+
+/* Identificar objetos clicáveis */
+
+.desk a.desk-object {
+    cursor: pointer;
+}
+
+/* Animação discreta nos links */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .desk a.desk-object:hover {
+        transform: translateY(-5px);
+    }
+
+}
