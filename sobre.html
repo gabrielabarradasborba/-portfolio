@@ -11,6 +11,7 @@
 <body>
 
     <header class="header">
+
         <a href="index.html" class="brand">gabi.</a>
 
         <nav class="navigation" aria-label="Main navigation">
@@ -19,83 +20,151 @@
             <a href="projetos.html">Projects</a>
             <a href="musica.html">On Repeat</a>
         </nav>
+
     </header>
 
     <main>
 
         <section class="intro">
+
             <p class="eyebrow">A LITTLE PIECE OF MY WORLD</p>
+
             <h1>The Memory Wall</h1>
+
             <p class="subtitle">
                 A collection of little moments that make me, me.
             </p>
+
         </section>
 
         <section class="memory-wall" aria-label="My photo collection">
 
+            <!-- MEMORY 1 - REC'N'PLAY -->
+
             <figure class="memory-photo memory-one">
+
                 <button type="button" class="photo-button">
-                    <img src="assets/memory1.jpeg" alt="Personal memory 1">
+                    <img src="assets/memory1.jpeg"
+                         alt="Attending REC'n'Play 2026">
                 </button>
-                <figcaption>RECn'play-2026</figcaption>
+
+                <figcaption>REC'n'Play-2026</figcaption>
+
             </figure>
+
+            <!-- MEMORY 2 - FAMILY -->
 
             <figure class="memory-photo memory-two">
+
                 <button type="button" class="photo-button">
-                    <img src="assets/memory2.jpeg" alt="Personal memory 2">
+                    <img src="assets/memory2.jpeg"
+                         alt="Sharing a meal with loved ones">
                 </button>
-                <figcaption>26\07\2026</figcaption>
+
+                <figcaption>where love begins</figcaption>
+
             </figure>
 
-            <article class="memory-note">
+            <!-- MEMORY 3 - SR1 -->
+
+            <figure class="memory-photo memory-three">
+
+                <button type="button" class="photo-button">
+                    <img src="assets/memory3.jpeg"
+                         alt="Presenting my academic project at SR1">
+                </button>
+
+                <figcaption>bringing ideas to life</figcaption>
+
+            </figure>
+
+            <!-- MEMORY 4 - JIU-JITSU -->
+
+            <figure class="memory-photo memory-four">
+
+                <button type="button" class="photo-button">
+                    <img src="assets/memory4.jpeg"
+                         alt="Practicing jiu-jitsu">
+                </button>
+
+                <figcaption>trying something new</figcaption>
+
+            </figure>
+
+            <!-- ABOUT ME -->
+
+            <article class="memory-note" id="about-me">
+
                 <h2>A little about me...</h2>
+
                 <p>
                     Hi! I'm Gabriela, a Computer Science student
                     at CESAR School.
                 </p>
+
                 <p>
                     I love exploring the intersection between
                     technology and creativity, learning new things
                     and turning ideas into real projects.
                 </p>
+
                 <p>
                     This is a little collection of who I am,
                     beyond the lines of code.
                 </p>
-               
+
             </article>
 
-            <figure class="memory-photo memory-three">
-                <button type="button" class="photo-button">
-                    <img src="assets/memory3.jpeg" alt="Personal memory 3">
-                </button>
-                <figcaption>family</figcaption>
-            </figure>
-
-            <figure class="memory-photo memory-four">
-                <button type="button" class="photo-button">
-                    <img src="assets/memory4.jpeg" alt="Personal memory 4">
-                </button>
-                <figcaption>worth remembering</figcaption>
-            </figure>
-
-            <div class="memory-sticky">
-                <p>Collect moments,<br>not things.</p>
-                <span>♡</span>
-            </div>
+            <!-- MEMORY 5 - BEACH -->
 
             <figure class="memory-photo memory-five">
+
                 <button type="button" class="photo-button">
-                    <img src="assets/memory5.jpeg" alt="Personal memory 5">
+                    <img src="assets/memory5.jpeg"
+                         alt="Enjoying a special moment at the beach">
                 </button>
-                <figcaption>happy places</figcaption>
+
+                <figcaption>starting the year right</figcaption>
+
             </figure>
 
+            <!-- MEMORY 6 - BIRTHDAY -->
+
             <figure class="memory-photo memory-six">
+
                 <button type="button" class="photo-button">
-                    <img src="assets/memory6.jpeg" alt="Personal memory 6">
+                    <img src="assets/memory6.jpeg"
+                         alt="Celebrating a birthday with loved ones">
                 </button>
-                <figcaption>forever memories</figcaption>
+
+                <figcaption>better together</figcaption>
+
+            </figure>
+
+            <!-- MEMORY 7 - 18TH BIRTHDAY -->
+
+            <figure class="memory-photo memory-seven">
+
+                <button type="button" class="photo-button">
+                    <img src="assets/memory7.jpeg"
+                         alt="Celebrating my eighteenth birthday">
+                </button>
+
+                <figcaption> <3</figcaption>
+
+            </figure>
+
+            <!-- MEMORY 8 - FOOTBALL -->
+
+            <figure class="memory-photo memory-eight">
+
+                <button type="button" class="photo-button">
+                    <img src="assets/memory8.jpeg"
+                         alt="Playing football with my team">
+                </button>
+
+                <figcaption>my kind of wednesday</figcaption>
+
             </figure>
 
         </section>
@@ -105,27 +174,40 @@
         </p>
 
         <section class="memory-next">
+
             <h2>There's more to my story...</h2>
+
             <p>Take a look at the things I've been creating.</p>
+
             <a href="projetos.html" class="memory-link">
-                Explore my projects →
+                Explore my projects &rarr;
             </a>
+
         </section>
 
         <dialog id="photo-dialog" aria-label="Enlarged photograph">
-            <button type="button" id="close-photo" aria-label="Close photograph">
-                ×
+
+            <button type="button" id="close-photo"
+                    aria-label="Close photograph">
+                &times;
             </button>
-            <img id="expanded-photo" alt="Enlarged personal memory">
+
+            <img id="expanded-photo"
+                 src="assets/memory1.jpeg"
+                 alt="Enlarged personal memory">
+
             <p id="expanded-caption"></p>
+
         </dialog>
 
     </main>
 
     <footer class="footer">
+
         <p>Made with curiosity by Gabriela Barradas Borba.</p>
 
         <div class="social-links">
+
             <a href="https://github.com/gabrielabarradasborba"
                target="_blank" rel="noopener noreferrer">
                 GitHub
@@ -135,9 +217,11 @@
                target="_blank" rel="noopener noreferrer">
                 LinkedIn
             </a>
+
         </div>
 
-        <p>© 2026</p>
+        <p>&copy; 2026</p>
+
     </footer>
 
     <script src="script.js"></script>
