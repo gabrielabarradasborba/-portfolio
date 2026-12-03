@@ -1,0 +1,485 @@
+
+/* ==========================
+   IDENTIDADE VISUAL
+========================== */
+
+:root {
+    --cream: #F8F3E5;
+    --light-blue: #A5C8E4;
+    --blue: #315D91;
+    --yellow: #F2D36B;
+    --dark: #30343B;
+    --white: #FFFDF6;
+    --wood: #D8B78A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px dashed var(--blue);
+    outline-offset: 6px;
+}
+
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background-color: var(--blue);
+    color: var(--cream);
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    font-size: 14px;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] {
+    border-bottom-color: var(--yellow);
+}
+
+
+/* ==========================
+   INTRODUCTION
+========================== */
+
+.intro {
+    text-align: center;
+    padding: 55px 20px 10px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.intro h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 7vw, 85px);
+    color: var(--blue);
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--blue);
+    font-size: clamp(16px, 2vw, 23px);
+    margin-top: 12px;
+}
+
+
+/* ==========================
+   INTERACTIVE DESK
+========================== */
+
+.desk-section {
+    padding: 0 5% 50px;
+    text-align: center;
+}
+
+.desk {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 2 / 1;
+    margin: 0 auto;
+}
+
+.desk-surface {
+    position: absolute;
+    top: 76%;
+    left: 2%;
+    width: 96%;
+    height: 4%;
+    background-color: var(--wood);
+    border: 2px solid #9C7956;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.desk-leg {
+    position: absolute;
+    top: 80%;
+    width: 2.5%;
+    height: 19%;
+    background-color: #C6A478;
+    border: 1px solid #9C7956;
+}
+
+.left-leg {
+    left: 7%;
+}
+
+.right-leg {
+    right: 7%;
+}
+
+
+/* ==========================
+   DESK OBJECTS
+========================== */
+
+.desk-object {
+    position: absolute;
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--blue);
+    z-index: 2;
+    transition: transform 0.25s ease;
+}
+
+.desk-object svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.desk-object:hover,
+.desk-object:focus-visible {
+    transform: translateY(-8px) rotate(-2deg);
+    z-index: 5;
+}
+
+.object-label {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.desk-object:hover .object-label,
+.desk-object:focus-visible .object-label {
+    opacity: 1;
+}
+
+
+/* CAMERA */
+
+.camera {
+    width: 11%;
+    left: 4%;
+    bottom: 24%;
+}
+
+
+/* POLAROID */
+
+.polaroid {
+    width: 12%;
+    left: 15%;
+    bottom: 24%;
+    transform: rotate(-8deg);
+}
+
+.photo-frame {
+    background-color: var(--white);
+    border: 1px solid #B9B4A7;
+    padding: 7%;
+    box-shadow: 3px 4px 0 #DDD4BF;
+}
+
+.photo-placeholder {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-blue);
+    overflow: hidden;
+}
+
+.photo-placeholder span {
+    font-family: Georgia, serif;
+    font-size: clamp(8px, 1.2vw, 14px);
+    font-style: italic;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.handwriting {
+    display: block;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(8px, 1.2vw, 14px);
+    margin-top: 7px;
+}
+
+
+/* RED BULL */
+
+.energy-drink {
+    width: 5.5%;
+    left: 29%;
+    bottom: 24%;
+}
+
+
+/* LAPTOP */
+
+.laptop {
+    width: 36%;
+    left: 35%;
+    bottom: 24%;
+}
+
+
+/* ENVELOPE */
+
+.envelope {
+    width: 12%;
+    left: 71%;
+    bottom: 24%;
+    transform: rotate(7deg);
+    z-index: 3;
+}
+
+
+/* RECORD PLAYER */
+
+.record-player {
+    width: 15%;
+    left: 72%;
+    bottom: 36%;
+}
+
+
+/* PLANT */
+
+.plant {
+    width: 12%;
+    right: 1%;
+    bottom: 24%;
+}
+
+
+/* ==========================
+   INTERACTIVE MESSAGES
+========================== */
+
+.desk-instruction {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--blue);
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+#desk-message {
+    min-height: 32px;
+    color: var(--blue);
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+
+/* ==========================
+   LITTLE ABOUT ME
+========================== */
+
+.little-about {
+    background-color: var(--light-blue);
+    text-align: center;
+    padding: 65px 8%;
+}
+
+.little-about h2 {
+    font-family: Georgia, serif;
+    color: var(--blue);
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.little-about p {
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+.text-link {
+    color: var(--blue);
+    font-weight: bold;
+    border-bottom: 1px solid var(--blue);
+}
+
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer {
+    padding: 30px 7%;
+    background-color: var(--blue);
+    color: var(--cream);
+    text-align: center;
+    font-size: 13px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 15px 0;
+}
+
+.social-links a:hover {
+    color: var(--yellow);
+}
+
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .navigation {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    .intro {
+        padding-top: 40px;
+    }
+
+    .desk {
+        aspect-ratio: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px 20px;
+        align-items: end;
+        padding: 35px 10px 20px;
+    }
+
+    .desk-object {
+        position: relative;
+        width: 100%;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        max-width: 130px;
+        justify-self: center;
+    }
+
+    .laptop {
+        grid-column: span 2;
+        max-width: 280px;
+    }
+
+    .energy-drink {
+        max-width: 42px;
+    }
+
+    .plant {
+        max-width: 90px;
+    }
+
+    .polaroid {
+        max-width: 100px;
+    }
+
+    .desk-surface,
+    .desk-leg {
+        display: none;
+    }
+
+    .object-label {
+        position: static;
+        display: block;
+        opacity: 1;
+        transform: none;
+        background: transparent;
+        color: var(--blue);
+        white-space: normal;
+        padding: 8px 0 0;
+        font-size: 11px;
+    }
+
+    .little-about {
+        padding: 40px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+    .desk-object:hover {
+        transform: none;
+    }
+
+}
